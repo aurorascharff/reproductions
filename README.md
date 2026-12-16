@@ -53,6 +53,7 @@ If [github.com/aurorascharff/reproductions](https://github.com/aurorascharff/rep
 | [`cases/io-cached-prefetch-omission`](./cases/io-cached-prefetch-omission) | Cached content after `io()` is omitted from a full-link prefetch on an otherwise static route, while the same cache without `io()` is instant and `connection()` correctly waits for navigation | Extracted from agent feedback finding 5688 |
 | [`cases/non-ascii-redirect-sources`](./cases/non-ascii-redirect-sources) | Compare literal Unicode, ASCII, and encoded redirect sources with curl and browser requests, locally and on Vercel | [Next.js #33470](https://github.com/vercel/next.js/issues/33470), [docs PR #101845](https://github.com/vercel/next.js/pull/101845) |
 | [`cases/playwright-route-hides-dev-blocking-route`](./cases/playwright-route-hides-dev-blocking-route) | Any Playwright `route()` makes Chromium send `Cache-Control: no-cache`; `next dev` then bypasses server caches and stops reporting blocking routes, in the terminal, the console and the MCP `get_errors` tool. `next build` still fails | Authored for friction log |
+| [`cases/not-found-in-suspense-react-419`](./cases/not-found-in-suspense-react-419) | `notFound()` under `<Suspense>` with Cache Components: after loading the unknown id directly, the first `<Link>` click away from the not-found page raises React error #419 as a page error in production; no error on load, so a load-and-watch probe misses it | Authored for friction log |
 
 Shared assets for READMEs (e.g. screenshots) may live in [`docs/`](./docs/).
 

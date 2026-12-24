@@ -25,6 +25,7 @@ If [github.com/aurorascharff/reproductions](https://github.com/aurorascharff/rep
 
 | Folder | Description | Source |
 |--------|-------------|--------|
+| [`cases/action-interrupts-navigation-conditional-use`](./cases/action-interrupts-navigation-conditional-use) | In dev, a server action whose response arrives during a pending navigation makes the App Router log React's false conditional `use()` error (16.6.0-canary.30) | [Next.js PR #103852](https://github.com/vercel/next.js/pull/103852) |
 | [`cases/third-party-new-date-missing-stack`](./cases/third-party-new-date-missing-stack) | A third-party Server Component calls `new Date()`; the full debug-prerender terminal stack names the dependency, but the dev overlay loses its frames, including when all frames are shown | Minimal mock dependency |
 | [`cases/instant-query-navigation`](./cases/instant-query-navigation) | Query-only Link navigation with a nested request-time region stalls inside `instant()`, despite full prefetching | Minimal production reproduction |
 | [`cases/draft-mode-cache-warming-warning`](./cases/draft-mode-cache-warming-warning) | Draft Mode logs an unexpected cache miss for a no-argument, constant cached function when Partial Prefetching is enabled | [Next.js #100680](https://github.com/vercel/next.js/issues/100680) |

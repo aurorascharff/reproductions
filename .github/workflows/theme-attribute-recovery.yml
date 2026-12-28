@@ -1,0 +1,42 @@
+name: Theme attribute hydration recovery
+
+on:
+  push:
+    branches: [codex/theme-attribute-recovery-check]
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        next: ['16.5.3', '16.6.0-canary.38']
+        strict: ['true', 'false']
+    defaults:
+      run:
+        working-directory: cases/theme-attribute-recovery
+    env:
+      NEXT_VERSION: ${{ matrix.next }}
+      CHECK_STRICT_MODE: ${{ matrix.strict }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the fixture
+        run: npm install --no-package-lock --no-audit --no-fund "next@$NEXT_VERSION"
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Compare hydration and root recovery
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-recovery-${{ matrix.next }}-strict-${{ matrix.strict }}
+          path: cases/theme-attribute-recovery/evidence.json
+          if-no-files-found: ignore

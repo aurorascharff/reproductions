@@ -25,6 +25,7 @@ If [github.com/aurorascharff/reproductions](https://github.com/aurorascharff/rep
 
 | Folder | Description | Source |
 |--------|-------------|--------|
+| [`cases/fallback-shell-stale-tag`](./cases/fallback-shell-stale-tag) | After `revalidateTag(tag, { expire: 0 })`, the first prerendered post still shows its build value on the next request (16.5.3) | [Next.js PR #103950](https://github.com/vercel/next.js/pull/103950) |
 | [`cases/action-interrupts-navigation-conditional-use`](./cases/action-interrupts-navigation-conditional-use) | In dev, a server action whose response arrives during a pending navigation makes the App Router log React's false conditional `use()` error (16.6.0-canary.30) | [Next.js PR #103852](https://github.com/vercel/next.js/pull/103852) |
 | [`cases/third-party-new-date-missing-stack`](./cases/third-party-new-date-missing-stack) | A third-party Server Component calls `new Date()`; the full debug-prerender terminal stack names the dependency, but the dev overlay loses its frames, including when all frames are shown | Minimal mock dependency |
 | [`cases/instant-query-navigation`](./cases/instant-query-navigation) | Query-only Link navigation with a nested request-time region stalls inside `instant()`, despite full prefetching | Minimal production reproduction |
